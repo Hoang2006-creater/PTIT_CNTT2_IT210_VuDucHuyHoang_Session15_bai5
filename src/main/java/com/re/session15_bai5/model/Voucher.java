@@ -1,0 +1,23 @@
+package com.re.session15_bai5.model;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+@Getter
+@Setter
+@Entity
+public class Voucher {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String code;
+    private String status;
+    private LocalDateTime expiryDate;
+    private int quantity;
+
+    @Version
+    private Long version;
+}
